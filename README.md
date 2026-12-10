@@ -8,15 +8,20 @@ Pas de liste de filtres géante comme uBlock, juste un script par site qui repè
 
 ## Comment ça marche
 
-**YouTube / YouTube Music**
+### YouTube / YouTube Music
+
 Dès qu'une pub démarre, le son est coupé, la vidéo passe en x16 et saute direct à la fin. Si un bouton "Ignorer" apparaît il est cliqué. Si la pub reste coincée, la vraie vidéo est relancée là où t'en étais. Les pubs dans le fil, les bannières et le bloc à droite de la vidéo sont masqués.
-**Prime Video**
+
+### Prime Video
+
 Le script lit le compteur de la pub, coupe le son, accélère et avance du temps restant.
 
-**SoundCloud**
+### SoundCloud
+
 Les pubs audio sont coupées et passées.
 
-**Twitch**
+### Twitch
+
 Sur Twitch la pub est collée dans le live, donc impossible de la sauter. Pendant la pub, le son est coupé et l'image cachée, tout revient quand le stream reprend. Les bannières pub sont masquées.
 
 ## Installation
