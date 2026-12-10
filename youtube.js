@@ -10,6 +10,32 @@
 
   let inAd = false;
   let observed = null;
+  let lastT = -1;
+  let lastMove = 0;
+
+  const push = (v) => {
+    const now = Date.now();
+    if (Math.abs(v.currentTime - lastT) > 0.01) {
+      lastT = v.currentTime;
+      lastMove = now;
+    }
+
+    if (isFinite(v.duration) && v.duration > 0) {
+      const b = v.buffered;
+      const end = b.length ? b.end(b.length - 1) : 0;
+      const target = Math.min(v.duration - 0.1, end - 0.25);
+      if (target > v.currentTime + 1) {
+        try { v.currentTime = target; } catch {}
+      }
+
+      const nearEnd = v.duration - v.currentTime < 0.5;
+      if (nearEnd && now - lastMove > 400) {
+        lastMove = now;
+        try { v.currentTime = v.duration; } catch {}
+        v.dispatchEvent(new Event('ended'));
+      }
+    }
+  };
 
   AS.onChange((st) => {
     if (!st.enabled && inAd) {
@@ -46,11 +72,18 @@
       return;
     }
 
-    if (!inAd) AS.count();
+    if (!inAd) {
+      AS.count();
+      lastT = -1;
+      lastMove = Date.now();
+    }
     inAd = true;
 
     const v = player.querySelector('video');
-    if (v) AS.fast(v, true);
+    if (v) {
+      AS.fast(v, false);
+      push(v);
+    }
 
     player.querySelectorAll(SKIP_BTN).forEach((b) => b.offsetParent && AS.press(b));
     AS.clickSkip('button, [role="button"]', player);

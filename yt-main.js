@@ -4,6 +4,8 @@
   let adSince = 0;
   let lastReload = 0;
   let resume = null;
+  let tries = { id: '', n: 0, at: 0 };
+  let adT = -1;
 
   const urlId = () => new URLSearchParams(location.search).get('v');
 
@@ -40,11 +42,19 @@
 
     if (location.hostname.startsWith('music.')) return;
     const now = Date.now();
-    if (!adSince) adSince = now;
-    if (now - adSince < 1000 || now - lastReload < 3000) return;
+    const v = p.querySelector('video');
+    const t = v ? v.currentTime : 0;
+    if (!adSince || Math.abs(t - adT) > 0.05) {
+      adSince = now;
+      adT = t;
+    }
+    if (now - adSince < 1500 || now - lastReload < 3000) return;
 
     const id = urlId() || contentId;
     if (!id || typeof p.loadVideoById !== 'function') return;
+    if (tries.id !== id || now - tries.at > 30000) tries = { id, n: 0, at: now };
+    if (tries.n >= 2) return;
+    tries.n++;
     lastReload = now;
     const time = id === contentId ? contentTime : 0;
     resume = { id, time, at: now };
