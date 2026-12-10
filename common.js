@@ -20,7 +20,7 @@ window.AS = (() => {
 
   const count = () => {
     chrome.storage.local.get({ count: 0 }, (r) => chrome.storage.local.set({ count: r.count + 1 }));
-    try { chrome.runtime.sendMessage('ad'); } catch {}
+    try { chrome.runtime.sendMessage('ad', () => void chrome.runtime.lastError); } catch {}
   };
   document.addEventListener('as-ad', count);
 
