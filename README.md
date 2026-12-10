@@ -8,9 +8,6 @@ Pas de liste de filtres géante comme uBlock, juste un script par site qui repè
 
 **YouTube / YouTube Music**
 Dès qu'une pub démarre, le son est coupé, la vidéo passe en x16 et saute direct à la fin. Si un bouton "Ignorer" apparaît il est cliqué. Si la pub reste coincée, la vraie vidéo est relancée là où t'en étais. Les pubs dans le fil, les bannières et le bloc à droite de la vidéo sont masqués.
-
-Bonus : la qualité se cale automatiquement sur ton écran (1440p sur un écran 2K, 2160p sur du 4K, etc).
-
 **Prime Video**
 Le script lit le compteur de la pub, coupe le son, accélère et avance du temps restant.
 
