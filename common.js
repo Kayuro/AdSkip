@@ -18,9 +18,15 @@ window.AS = (() => {
     sync();
   });
 
+  const alive = () => {
+    try { return !!chrome.runtime?.id; } catch { return false; }
+  };
   const count = () => {
-    chrome.storage.local.get({ count: 0 }, (r) => chrome.storage.local.set({ count: r.count + 1 }));
-    try { chrome.runtime.sendMessage('ad', () => void chrome.runtime.lastError); } catch {}
+    if (!alive()) return;
+    try {
+      chrome.storage.local.get({ count: 0 }, (r) => chrome.storage.local.set({ count: r.count + 1 }));
+      chrome.runtime.sendMessage('ad', () => void chrome.runtime.lastError);
+    } catch {}
   };
   document.addEventListener('as-ad', count);
 
