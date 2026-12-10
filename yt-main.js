@@ -41,7 +41,7 @@
     if (location.hostname.startsWith('music.')) return;
     const now = Date.now();
     if (!adSince) adSince = now;
-    if (now - adSince < 3000 || now - lastReload < 5000) return;
+    if (now - adSince < 1000 || now - lastReload < 3000) return;
 
     const id = urlId() || contentId;
     if (!id || typeof p.loadVideoById !== 'function') return;
@@ -49,5 +49,5 @@
     const time = id === contentId ? contentTime : 0;
     resume = { id, time, at: now };
     try { p.loadVideoById({ videoId: id, startSeconds: time }); } catch {}
-  }, 250);
+  }, 100);
 })();

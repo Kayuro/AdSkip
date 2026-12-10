@@ -9,6 +9,8 @@
   ].join(',');
 
   let inAd = false;
+  let observed = null;
+
   AS.onChange((st) => {
     if (!st.enabled && inAd) {
       AS.restore();
@@ -16,15 +18,26 @@
     }
   });
 
-  setInterval(() => {
+  const findPlayer = () =>
+    document.querySelector('#movie_player, ytmusic-player .html5-video-player, .html5-video-player');
+
+  const run = () => {
     if (!AS.st.enabled) return;
-    const player = document.querySelector('#movie_player, ytmusic-player .html5-video-player, .html5-video-player');
+    const player = findPlayer();
     if (!player) return;
 
-    document.querySelectorAll(SKIP_BTN).forEach((b) => b.offsetParent && AS.press(b));
-    AS.clickSkip('button, [role="button"]', player);
+    if (observed !== player) {
+      observed = player;
+      new MutationObserver(run).observe(player, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'aria-hidden'],
+        childList: true,
+        subtree: true
+      });
+    }
 
     const isAd = player.classList.contains('ad-showing') || player.classList.contains('ad-interrupting');
+
     if (!isAd) {
       if (inAd) {
         AS.restore();
@@ -35,7 +48,13 @@
 
     if (!inAd) AS.count();
     inAd = true;
+
     const v = player.querySelector('video');
     if (v) AS.fast(v, true);
-  }, 200);
+
+    player.querySelectorAll(SKIP_BTN).forEach((b) => b.offsetParent && AS.press(b));
+    AS.clickSkip('button, [role="button"]', player);
+  };
+
+  setInterval(run, 100);
 })();
