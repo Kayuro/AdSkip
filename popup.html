@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<style>
+  body { margin: 0; width: 200px; background: #0e0e10; color: #fff; font: 13px system-ui, sans-serif; user-select: none; }
+  main { padding: 22px 18px 18px; text-align: center; }
+  #c { font-size: 44px; font-weight: 800; letter-spacing: -2px; line-height: 1; font-variant-numeric: tabular-nums; }
+  p { margin: 6px 0 18px; color: #6b6b73; font-size: 12px; }
+  button { width: 100%; border: 0; border-radius: 10px; padding: 10px; font: 600 13px system-ui, sans-serif; cursor: pointer; transition: background .15s, color .15s; }
+  .on { background: #fff; color: #0e0e10; }
+  .off { background: #1c1c20; color: #6b6b73; }
+  body.dim #c { color: #3a3a40; }
+</style>
+</head>
+<body>
+  <main>
+    <div id="c">0</div>
+    <p>pubs zappées</p>
+    <button id="b" class="on">Activé</button>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>

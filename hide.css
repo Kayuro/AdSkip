@@ -1,0 +1,24 @@
+.as-on ytd-ad-slot-renderer,
+.as-on ytd-in-feed-ad-layout-renderer,
+.as-on ytd-banner-promo-renderer,
+.as-on ytd-statement-banner-renderer,
+.as-on ytd-promoted-sparkles-web-renderer,
+.as-on ytd-display-ad-renderer,
+.as-on ytd-player-legacy-desktop-watch-ads-renderer,
+.as-on #player-ads,
+.as-on #masthead-ad,
+.as-on ytd-rich-item-renderer:has(ytd-ad-slot-renderer),
+.as-on ytmusic-mealbar-promo-renderer,
+.as-on .ytp-ad-overlay-container,
+.as-on .sidebarModule:has([class*="adSlot"]),
+.as-on [class*="adSlot"],
+.as-on .stream-display-ad__wrapper,
+.as-on [data-test-selector="sad-overlay"],
+.as-on [data-a-target="outstream-ax-overlay"],
+.as-on [data-a-target="ads-banner"] {
+  display: none !important;
+}
+
+.as-tw-ad video {
+  opacity: 0 !important;
+}
