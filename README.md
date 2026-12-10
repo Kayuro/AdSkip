@@ -1,5 +1,7 @@
 # AdSkip
 
+![pubs zappées](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fabacus.jasoncameron.dev%2Fget%2Fkayuro-adskip%2Fads&query=%24.value&label=pubs%20zapp%C3%A9es&color=111111&style=for-the-badge)
+
 Petite extension Chrome qui vire les pubs sur les sites que j'utilise tous les jours : YouTube, YouTube Music, Prime Video, SoundCloud et Twitch.
 
 Pas de liste de filtres géante comme uBlock, juste un script par site qui repère la pub et la fait sauter.
@@ -29,6 +31,12 @@ Sur Twitch la pub est collée dans le live, donc impossible de la sauter. Pendan
 ## Utilisation
 
 Clique sur l'icône pour voir combien de pubs ont été zappées et pour couper ou réactiver l'extension.
+
+## Statistiques
+
+Le compteur en haut de la page, c'est le total de pubs zappées par tout le monde qui utilise AdSkip, mis à jour en direct.
+
+À chaque pub zappée, l'extension envoie un simple +1 au compteur public [Abacus](https://abacus.jasoncameron.dev). Rien d'autre ne part : pas d'identifiant, pas d'historique, pas l'adresse de la vidéo.
 
 ## Limites
 

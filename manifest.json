@@ -1,10 +1,13 @@
 {
   "manifest_version": 3,
   "name": "AdSkip",
-  "version": "2.3.2",
+  "version": "2.4.0",
   "description": "Saute les pubs sur YouTube, YouTube Music, Prime Video, SoundCloud et Twitch.",
   "permissions": [
     "storage"
+  ],
+  "host_permissions": [
+    "https://abacus.jasoncameron.dev/*"
   ],
   "icons": {
     "16": "icons/16.png",
@@ -17,6 +20,9 @@
       "16": "icons/16.png",
       "48": "icons/48.png"
     }
+  },
+  "background": {
+    "service_worker": "background.js"
   },
   "content_scripts": [
     {

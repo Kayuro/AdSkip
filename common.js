@@ -18,7 +18,10 @@ window.AS = (() => {
     sync();
   });
 
-  const count = () => chrome.storage.local.get({ count: 0 }, (r) => chrome.storage.local.set({ count: r.count + 1 }));
+  const count = () => {
+    chrome.storage.local.get({ count: 0 }, (r) => chrome.storage.local.set({ count: r.count + 1 }));
+    try { chrome.runtime.sendMessage('ad'); } catch {}
+  };
   document.addEventListener('as-ad', count);
 
   const saved = new Map();
