@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "AdSkip",
-  "version": "2.4.2",
+  "version": "2.5.0",
   "description": "Saute les pubs sur YouTube, YouTube Music, Prime Video, SoundCloud et Twitch.",
   "permissions": [
     "storage"
@@ -47,7 +47,7 @@
       "js": [
         "yt-main.js"
       ],
-      "run_at": "document_idle",
+      "run_at": "document_start",
       "world": "MAIN"
     },
     {

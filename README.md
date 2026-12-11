@@ -10,7 +10,7 @@ Pas de liste de filtres géante comme uBlock, juste un script par site qui repè
 
 ### YouTube / YouTube Music
 
-Dès qu'une pub démarre, le son est coupé, la vidéo passe en x16 et saute direct à la fin. Si un bouton "Ignorer" apparaît il est cliqué. Si la pub reste coincée, la vraie vidéo est relancée là où t'en étais. Les pubs dans le fil, les bannières et le bloc à droite de la vidéo sont masqués.
+Les pubs sont retirées directement de ce que YouTube envoie au lecteur, avant même d'être chargées. Pas de coupure, pas d'écran noir, la vidéo démarre direct. Si une pub arrive quand même à passer, elle est coupée, accélérée et le bouton "Ignorer" est cliqué dès qu'il apparaît. Les pubs dans le fil, les bannières et le bloc à droite de la vidéo sont masqués.
 
 ### Prime Video
 

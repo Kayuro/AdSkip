@@ -37,5 +37,5 @@
       root.classList.add('as-tw-ad');
     }
     if (v) v.muted = true;
-  }, 300);
+  }, 500);
 })();

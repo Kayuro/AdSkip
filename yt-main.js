@@ -1,63 +1,50 @@
 (() => {
-  let contentId = '';
-  let contentTime = 0;
-  let adSince = 0;
-  let lastReload = 0;
-  let resume = null;
-  let tries = { id: '', n: 0, at: 0 };
-  let adT = -1;
+  const KEYS = ['adPlacements', 'adSlots', 'playerAds', 'adBreakHeartbeatParams'];
+  const seen = new Set();
+  const on = () => document.documentElement.dataset.asEnabled !== '0';
 
-  const urlId = () => new URLSearchParams(location.search).get('v');
-
-  setInterval(() => {
-    if (document.documentElement.dataset.asEnabled === '0') return;
-    const p = document.getElementById('movie_player');
-    if (!p) return;
-
-    if (!p.classList.contains('ad-showing')) {
-      adSince = 0;
-      try {
-        const d = p.getVideoData && p.getVideoData();
-        const t = p.getCurrentTime();
-        if (!d || !d.video_id) return;
-
-        if (resume && resume.id === d.video_id) {
-          if (Date.now() - resume.at > 8000) resume = null;
-          else if (t > 0.5 || p.getPlayerState() === 1) {
-            if (Math.abs(t - resume.time) > 1.5) p.seekTo(resume.time, true);
-            resume = null;
-          }
-          return;
-        }
-
-        if (d.video_id !== contentId) {
-          contentId = d.video_id;
-          contentTime = t;
-        } else if (t > 0) {
-          contentTime = t;
-        }
-      } catch {}
-      return;
+  const strip = (o) => {
+    if (!o || typeof o !== 'object') return false;
+    let hit = false;
+    for (const k of KEYS) {
+      if (k in o) {
+        if (Array.isArray(o[k]) ? o[k].length : o[k]) hit = true;
+        delete o[k];
+      }
     }
+    return hit;
+  };
 
-    if (location.hostname.startsWith('music.')) return;
-    const now = Date.now();
-    const v = p.querySelector('video');
-    const t = v ? v.currentTime : 0;
-    if (!adSince || Math.abs(t - adT) > 0.05) {
-      adSince = now;
-      adT = t;
+  const prune = (r) => {
+    if (!on() || !r || typeof r !== 'object') return r;
+    const pr = r.playerResponse && typeof r.playerResponse === 'object' ? r.playerResponse : null;
+    const hit = strip(r) | strip(pr);
+    if (hit) {
+      const id = (r.videoDetails || (pr && pr.videoDetails) || {}).videoId || '';
+      if (!seen.has(id)) {
+        seen.add(id);
+        document.dispatchEvent(new Event('as-ad'));
+      }
     }
-    if (now - adSince < 1500 || now - lastReload < 3000) return;
+    return r;
+  };
 
-    const id = urlId() || contentId;
-    if (!id || typeof p.loadVideoById !== 'function') return;
-    if (tries.id !== id || now - tries.at > 30000) tries = { id, n: 0, at: now };
-    if (tries.n >= 2) return;
-    tries.n++;
-    lastReload = now;
-    const time = id === contentId ? contentTime : 0;
-    resume = { id, time, at: now };
-    try { p.loadVideoById({ videoId: id, startSeconds: time }); } catch {}
-  }, 100);
+  const parse = JSON.parse;
+  JSON.parse = function (...a) {
+    return prune(parse.apply(this, a));
+  };
+
+  const json = Response.prototype.json;
+  Response.prototype.json = function () {
+    return json.call(this).then(prune);
+  };
+
+  let initial;
+  try {
+    Object.defineProperty(window, 'ytInitialPlayerResponse', {
+      configurable: true,
+      get: () => initial,
+      set: (v) => { initial = prune(v); }
+    });
+  } catch {}
 })();
