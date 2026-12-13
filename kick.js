@@ -1,0 +1,25 @@
+(() => {
+  const RE = /^(publicité|pub|annonce|ad|ads|advertisement)(?![a-zà-ÿ])[\s·•:|\-\d\/surof]*$/i;
+
+  const imaVideos = () =>
+    [...document.querySelectorAll('.ima-ad-container video, [class*="ima-ad"] video')].filter(
+      (v) => v.offsetParent !== null && !v.paused
+    );
+
+  const area = () => {
+    const v = document.querySelector('video');
+    return v && (v.closest('[id*="player" i], [class*="player" i]') || v.parentElement);
+  };
+
+  AS.watch({
+    isAd: () => imaVideos().length > 0,
+    videos: imaVideos,
+    seek: true
+  });
+
+  AS.watch({
+    isAd: () => !imaVideos().length && AS.leaves(area(), RE),
+    videos: () => document.querySelectorAll('video'),
+    live: true
+  });
+})();

@@ -25,6 +25,7 @@
   display: none !important;
 }
 
-.as-tw-ad video {
+.as-tw-ad video,
+.as-live-ad video {
   opacity: 0 !important;
 }

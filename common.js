@@ -70,5 +70,68 @@ window.AS = (() => {
     return false;
   };
 
-  return { st, onChange: (f) => subs.push(f), count, fast, restore, visible, clickSkip, press };
+  const leaves = (root, re, depth = 0) => {
+    if (!root || depth > 6) return false;
+    for (const e of root.querySelectorAll('*')) {
+      if (e.shadowRoot && leaves(e.shadowRoot, re, depth + 1)) return true;
+      if (e.children.length === 0 && e.offsetParent !== null && re.test(e.textContent.trim())) return true;
+    }
+    return false;
+  };
+
+  const watch = ({ isAd, videos, seek = false, live = false, every = 400 }) => {
+    let inAd = false;
+    let timer = null;
+
+    const force = () => {
+      for (const v of videos()) {
+        if (!saved.has(v)) saved.set(v, { rate: v.playbackRate === 16 ? 1 : v.playbackRate, muted: v.muted });
+        if (!v.muted) v.muted = true;
+        if (live) continue;
+        if (v.playbackRate !== 16) {
+          try { v.playbackRate = 16; } catch {}
+        }
+        if (v.paused) v.play().catch(() => {});
+        if (seek && isFinite(v.duration) && v.duration > 0) {
+          const b = v.buffered;
+          const end = b.length ? b.end(b.length - 1) : 0;
+          const t = Math.min(v.duration - 0.1, end - 0.25);
+          if (t > v.currentTime + 1) {
+            try { v.currentTime = t; } catch {}
+          }
+        }
+      }
+    };
+
+    const stop = () => {
+      clearInterval(timer);
+      timer = null;
+      inAd = false;
+      root.classList.remove('as-live-ad');
+      restore();
+    };
+
+    onChangeSub((s) => !s.enabled && inAd && stop());
+
+    setInterval(() => {
+      if (!st.enabled) {
+        if (inAd) stop();
+        return;
+      }
+      const ad = isAd();
+      if (ad && !inAd) {
+        inAd = true;
+        count();
+        if (live) root.classList.add('as-live-ad');
+        force();
+        timer = setInterval(force, 150);
+      } else if (!ad && inAd) {
+        stop();
+      }
+    }, every);
+  };
+
+  const onChangeSub = (f) => subs.push(f);
+
+  return { st, onChange: onChangeSub, count, fast, restore, visible, clickSkip, press, leaves, watch };
 })();

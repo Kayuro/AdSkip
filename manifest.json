@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "AdSkip",
-  "version": "2.6.0",
-  "description": "Saute les pubs sur YouTube, YouTube Music, Prime Video, Netflix, SoundCloud et Twitch.",
+  "version": "2.7.0",
+  "description": "Saute les pubs sur YouTube, YouTube Music, Prime Video, Netflix, Disney+, Crunchyroll, SoundCloud, Twitch et Kick.",
   "permissions": [
     "storage"
   ],
@@ -113,6 +113,41 @@
       "js": [
         "common.js",
         "netflix.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "*://kick.com/*",
+        "*://*.kick.com/*"
+      ],
+      "js": [
+        "common.js",
+        "kick.js"
+      ],
+      "css": [
+        "hide.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "*://*.crunchyroll.com/*"
+      ],
+      "js": [
+        "common.js",
+        "crunchyroll.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "*://*.disneyplus.com/*"
+      ],
+      "js": [
+        "common.js",
+        "disney.js"
       ],
       "run_at": "document_idle"
     }

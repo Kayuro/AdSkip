@@ -2,7 +2,7 @@
 
 ![pubs zappées](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fabacus.jasoncameron.dev%2Fget%2Fkayuro-adskip%2Fads&query=%24.value&label=pubs%20zapp%C3%A9es&color=111111&style=for-the-badge)
 
-Petite extension Chrome qui vire les pubs sur les sites que j'utilise tous les jours : YouTube, YouTube Music, Prime Video, Netflix, SoundCloud et Twitch.
+Petite extension Chrome qui vire les pubs sur les sites que j'utilise tous les jours : YouTube, YouTube Music, Prime Video, Netflix, Disney+, Crunchyroll, SoundCloud, Twitch et Kick.
 
 Pas de liste de filtres géante comme uBlock, juste un script par site qui repère la pub et la fait sauter.
 
@@ -20,6 +20,14 @@ Le script lit le compteur de la pub, coupe le son, accélère et avance du temps
 
 Pour les abonnements avec pub. Netflix plante si on avance dans une pub, donc elle est juste coupée et passée en x16 jusqu'à la fin.
 
+### Disney+
+
+Pour l'abonnement avec pub. Comme sur Netflix, la pub est coupée et passée en x16.
+
+### Crunchyroll
+
+Les pubs de la version gratuite sont coupées, accélérées et avancées jusqu'à la fin quand le lecteur le permet.
+
 ### SoundCloud
 
 Les pubs audio sont coupées et passées.
@@ -27,6 +35,10 @@ Les pubs audio sont coupées et passées.
 ### Twitch
 
 Sur Twitch la pub est collée dans le live, donc impossible de la sauter. Pendant la pub, le son est coupé et l'image cachée, tout revient quand le stream reprend. Les bannières pub sont masquées.
+
+### Kick
+
+Les pubs de début de stream sont coupées et passées. Si la pub est intégrée au live, le son est coupé et l'image cachée jusqu'au retour du stream.
 
 ## Installation
 
