@@ -1,5 +1,5 @@
 (() => {
-  const RE = /^(publicité|pub|annonce|ad|ads|advertisement|anuncio|werbung)(?![a-zà-ÿ])[\s·•:|\-\d\/surof]*$/i;
+  const RE = /^(publicités|publicité|pub|annonce|ad|ads|advertisement|anuncio|werbung)(?![a-zà-ÿ])[\s·•:|\-\d\/surof]*$/i;
 
   const imaVideos = () =>
     [...document.querySelectorAll('.ima-ad-container video, [class*="ima-ad"] video, [class*="ad-player" i] video')].filter(

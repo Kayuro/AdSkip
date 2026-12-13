@@ -1,5 +1,5 @@
 (() => {
-  const RE = /^(publicité|pub|annonce|ad|ads|advertisement)(?![a-zà-ÿ])[\s·•:|\-\d\/surof]*$/i;
+  const RE = /^(publicités|publicité|pub|annonce|ad|ads|advertisement)(?![a-zà-ÿ])[\s·•:|\-\d\/surof]*$/i;
   const SEL = '[class*="ad-badge" i], [data-testid*="ad-badge" i], [class*="adBadge"], [data-gv2elementkey*="adBadge" i], [class*="ad-countdown" i]';
 
   const playing = () => /^\/([a-z]{2}-[a-z]{2}\/)?(play|video)\//i.test(location.pathname);

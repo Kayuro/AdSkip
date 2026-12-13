@@ -8,7 +8,7 @@
     '[class*="ad-break"]',
     '[class*="adBreak"]'
   ].join(',');
-  const AD_TXT = /^(publicité|publicités|pub|annonce|ad|ads|advertisement)\b|^(publicité|ad)\s*[·•|]?\s*\d+:\d{2}$/i;
+  const AD_TXT = /^(publicités|publicité|pub|annonce|ad|ads|advertisement)(?![a-zà-ÿ])[\s·•:|\-\d\/surof]*$/i;
 
   let inAd = false;
   let timer = null;
