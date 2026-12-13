@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "AdSkip",
-  "version": "2.5.1",
-  "description": "Saute les pubs sur YouTube, YouTube Music, Prime Video, SoundCloud et Twitch.",
+  "version": "2.6.0",
+  "description": "Saute les pubs sur YouTube, YouTube Music, Prime Video, Netflix, SoundCloud et Twitch.",
   "permissions": [
     "storage"
   ],
@@ -103,6 +103,16 @@
       ],
       "css": [
         "hide.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "*://*.netflix.com/*"
+      ],
+      "js": [
+        "common.js",
+        "netflix.js"
       ],
       "run_at": "document_idle"
     }
